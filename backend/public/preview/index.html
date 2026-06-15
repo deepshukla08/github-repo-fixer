@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Counter App — Fixed ✅</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #0d1117;
+        color: #e6edf3;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+        padding: 2rem;
+      }
+
+      .agent-badge {
+        background: #0d2c0d;
+        border: 1px solid #238636;
+        color: #3fb950;
+        padding: 0.4rem 1rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+      }
+
+      .app-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #58a6ff;
+      }
+      .app-sub {
+        color: #8b949e;
+        font-size: 0.95rem;
+        margin-top: 0.25rem;
+      }
+
+      .counter-card {
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 16px;
+        padding: 2.5rem 3.5rem;
+        text-align: center;
+        min-width: 320px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      }
+
+      .counter-card h2 {
+        font-size: 0.85rem;
+        color: #8b949e;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        margin-bottom: 1.5rem;
+      }
+
+      .count-display {
+        font-size: 6rem;
+        font-weight: 700;
+        color: #58a6ff;
+        line-height: 1;
+        margin-bottom: 2rem;
+        font-variant-numeric: tabular-nums;
+        transition: color 0.2s;
+      }
+
+      .count-display.positive {
+        color: #3fb950;
+      }
+      .count-display.negative {
+        color: #f85149;
+      }
+
+      .counter-buttons {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+      }
+
+      .btn {
+        border: none;
+        border-radius: 8px;
+        padding: 0.75rem 1.4rem;
+        font-size: 1.4rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          transform 0.1s,
+          opacity 0.15s;
+        line-height: 1;
+      }
+      .btn:hover {
+        opacity: 0.85;
+      }
+      .btn:active {
+        transform: scale(0.93);
+      }
+
+      .btn-plus {
+        background: #238636;
+        color: #fff;
+      }
+      .btn-minus {
+        background: #da3633;
+        color: #fff;
+      }
+      .btn-reset {
+        background: #30363d;
+        color: #e6edf3;
+        font-size: 0.85rem;
+        padding: 0.75rem 1rem;
+      }
+
+      .diff-preview {
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+        font-family: "Cascadia Code", "Fira Code", monospace;
+        font-size: 0.82rem;
+        text-align: left;
+        width: 100%;
+        max-width: 420px;
+      }
+
+      .diff-preview h3 {
+        font-size: 0.78rem;
+        color: #8b949e;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 0.75rem;
+      }
+
+      .diff-line {
+        padding: 0.1rem 0;
+        display: block;
+      }
+      .diff-added {
+        color: #3fb950;
+        background: rgba(63, 185, 80, 0.08);
+      }
+      .diff-removed {
+        color: #f85149;
+        background: rgba(248, 81, 73, 0.08);
+      }
+      .diff-hunk {
+        color: #58a6ff;
+      }
+      .diff-meta {
+        color: #8b949e;
+      }
+    </style>
+  </head>
+  <body>
+    <span class="agent-badge">✅ Fixed by GitHub Repo Fixer Agent</span>
+
+    <div>
+      <div class="app-title">⚡ Counter App</div>
+      <div class="app-sub">
+        A simple counter built with React · Now building successfully
+      </div>
+    </div>
+
+    <div class="counter-card">
+      <h2>Counter</h2>
+      <div class="count-display" id="display">0</div>
+      <div class="counter-buttons">
+        <button class="btn btn-minus" onclick="adjust(-1)">−</button>
+        <button class="btn btn-reset" onclick="reset()">Reset</button>
+        <button class="btn btn-plus" onclick="adjust(1)">+</button>
+      </div>
+    </div>
+
+    <div class="diff-preview">
+      <h3>🔧 Applied Fix — src/components/Counter.jsx</h3>
+      <span class="diff-line diff-meta">@@ -24,3 +24,4 @@</span>
+      <span class="diff-line diff-removed"
+        >-// ← intentional bug: closing `}` for Counter function is missing
+        below</span
+      >
+      <span class="diff-line diff-added"
+        >+} // ← closing brace added by Repo Fixer Agent</span
+      >
+    </div>
+
+    <script>
+      let count = 0;
+      const display = document.getElementById("display");
+
+      function render() {
+        display.textContent = count;
+        display.className =
+          "count-display" +
+          (count > 0 ? " positive" : count < 0 ? " negative" : "");
+      }
+
+      function adjust(delta) {
+        count += delta;
+        render();
+      }
+      function reset() {
+        count = 0;
+        render();
+      }
+    </script>
+  </body>
+</html>
